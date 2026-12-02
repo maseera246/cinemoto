@@ -1,0 +1,12 @@
+Flask
+gunicorn
+requests
+python-dotenv
+numpy
+scipy
+scikit-learn
+beautifulsoup4
+langdetect
+nltk
+spacy
+textblob

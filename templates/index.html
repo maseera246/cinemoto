@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#281720">
+
+    <title>Cinemoto — Find your next favorite</title>
+    <meta name="description" content="Discover movies, TV shows, and your next favorite story with Cinemoto.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="navbar">
+        <a href="#home" class="brand" aria-label="Cinemoto home">
+
+            <!-- Cinemoto glasses logo: circular rims and two play buttons -->
+            <svg class="brand-logo"
+                 viewBox="0 0 120 76"
+                 xmlns="http://www.w3.org/2000/svg"
+                 aria-hidden="true">
+
+                <g fill="none"
+                   stroke="#FAF5EB"
+                   stroke-width="4.5"
+                   stroke-linecap="round"
+                   stroke-linejoin="round">
+
+                    <circle cx="30" cy="42" r="19"/>
+                    <circle cx="82" cy="42" r="19"/>
+                    <path d="M49 37 Q56 32 63 37"/>
+                </g>
+
+                <path d="M25 34 L25 50 L38 42 Z" fill="#FF5C66"/>
+                <path d="M77 34 L77 50 L90 42 Z" fill="#FF9AA5"/>
+
+                <g stroke="#FF5C66"
+                   stroke-width="3.5"
+                   stroke-linecap="round">
+                    <path d="M83 4 V16 M77 10 H89"/>
+                </g>
+
+                <g stroke="#FF9AA5"
+                   stroke-width="3"
+                   stroke-linecap="round">
+                    <path d="M102 11 V21 M97 16 H107"/>
+                </g>
+            </svg>
+
+            <span class="brand-name">cinemoto<span class="brand-dot">.</span></span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+            <a class="nav-link active" href="#home">Home</a>
+            <a class="nav-link" href="#popular">Explore</a>
+            <a class="nav-link" href="#new-releases">New releases</a>
+            <a class="nav-link" href="#recommendations">For you</a>
+        </nav>
+
+        <a class="nav-search" href="#discover" aria-label="Go to search">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10.8" cy="10.8" r="6.8"/>
+                <path d="m16 16 4.5 4.5"/>
+            </svg>
+        </a>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="eyebrow">
+                    <span class="status-dot"></span>
+                    YOUR PERSONAL ENTERTAINMENT GUIDE
+                </div>
+
+                <h1>
+                    Your next obsession<br>
+                    is <span class="highlight">one search away.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Movies, series, hidden gems.
+                    Tell us what you're in the mood for.
+                </p>
+
+                <form class="search-box" id="search-form">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="10.8" cy="10.8" r="6.8"/>
+                        <path d="m16 16 4.5 4.5"/>
+                    </svg>
+
+                    <input
+                        id="movie-search"
+                        type="search"
+                        placeholder="A mind-bending thriller, a cozy romance..."
+                        aria-label="Search movies and TV shows"
+                        autocomplete="off"
+                    >
+
+                    <button type="submit">Discover <span>↗</span></button>
+                </form>
+
+                <div class="quick-searches">
+                    <span>Try:</span>
+                    <button type="button" class="mood-chip" data-query="thriller">Mind-bending</button>
+                    <button type="button" class="mood-chip" data-query="romance">Feel-good</button>
+                    <button type="button" class="mood-chip" data-query="science fiction">Sci-fi</button>
+                </div>
+            </div>
+
+            <div class="hero-art" aria-hidden="true">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+
+                <div class="floating-card floating-card-back">
+                    <img
+                        src="https://image.tmdb.org/t/p/w342/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg"
+                        alt=""
+                    >
+                </div>
+
+                <div class="floating-card floating-card-front">
+                    <img
+                        src="https://image.tmdb.org/t/p/w342/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg"
+                        alt=""
+                    >
+                </div>
+
+                <div class="art-label">
+                    <span class="art-label-dot"></span>
+                    YOUR NEXT WATCH
+                </div>
+
+                <div class="art-sparkle sparkle-one"></div>
+                <div class="art-sparkle sparkle-two"></div>
+            </div>
+        </section>
+
+        <section class="discovery-section" id="discover">
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">MADE FOR YOUR MOOD</p>
+                    <h2>Find your <span class="highlight">kind of story.</span></h2>
+                </div>
+
+                <p class="section-note">
+                    Big-screen favorites to your next comfort show.
+                </p>
+            </div>
+
+            <div class="category-grid">
+                <button class="category-card category-coral" data-query="romance">
+                    <span class="category-number">01 / FEEL SOMETHING</span>
+                    <span class="category-title">Romance<br>&amp; drama</span>
+                    <span class="category-arrow">↗</span>
+                    <span class="category-decoration decoration-heart"></span>
+                </button>
+
+                <button class="category-card category-lime" data-query="science fiction">
+                    <span class="category-number">02 / GO BEYOND</span>
+                    <span class="category-title">Sci-fi &amp;<br>fantasy</span>
+                    <span class="category-arrow">↗</span>
+                    <span class="category-decoration decoration-ring"></span>
+                </button>
+
+                <button class="category-card category-pink" data-query="thriller">
+                    <span class="category-number">03 / KEEP GUESSING</span>
+                    <span class="category-title">Thrillers &amp;<br>mysteries</span>
+                    <span class="category-arrow">↗</span>
+                    <span class="category-decoration decoration-eye"></span>
+                </button>
+
+                <button class="category-card category-cream" data-query="comedy">
+                    <span class="category-number">04 / LIGHTEN UP</span>
+                    <span class="category-title">Comedy &amp;<br>comfort</span>
+                    <span class="category-arrow">↗</span>
+                    <span class="category-decoration decoration-circle"></span>
+                </button>
+            </div>
+        </section>
+
+        <section class="movie-section" id="popular">
+            <div class="section-heading movie-heading">
+                <div>
+                    <p class="section-kicker">THE CROWD HAS SPOKEN</p>
+                    <h2>Popular <span class="highlight">right now.</span></h2>
+                </div>
+
+                <div class="filter-tabs" id="media-filters">
+                    <button class="filter-tab selected" data-type="all" aria-pressed="true">All</button>
+                    <button class="filter-tab" data-type="movie" aria-pressed="false">Movies</button>
+                    <button class="filter-tab" data-type="tv" aria-pressed="false">TV shows</button>
+                </div>
+            </div>
+
+            <div class="movie-grid" id="popular-grid"></div>
+
+            <p class="empty-state" id="popular-empty" hidden>
+                No matches yet. Try a different search.
+            </p>
+        </section>
+
+        <section class="release-section" id="new-releases">
+            <div class="release-copy">
+                <p class="section-kicker">FRESH OFF THE SCREEN</p>
+                <h2>Something <span class="highlight">new.</span></h2>
+
+                <p>
+                    Discover recent releases and stories everyone's talking about.
+                </p>
+
+                <a href="#popular" class="text-link">
+                    Explore the collection <span>↗</span>
+                </a>
+            </div>
+
+            <div class="release-grid" id="release-grid"></div>
+        </section>
+
+
+        <section class="recommend-section" id="recommendations">
+            <div class="recommend-copy">
+                <p class="section-kicker">A LITTLE CINEMOTO MAGIC</p>
+
+                <h2>
+                    Not just what's popular.<br>
+                    <span class="highlight">What feels like you.</span>
+                </h2>
+
+                <p>
+                    We're building a smarter way to find your next favorite,
+                    using natural language, movie similarities, and review insights.
+                </p>
+            </div>
+
+            <div class="recommend-steps">
+                <div class="recommend-step">
+                    <span class="step-number">01</span>
+                    <div>
+                        <h3>Describe your mood</h3>
+                        <p>Tell us what you want to watch in your own words.</p>
+                    </div>
+                </div>
+
+                <div class="recommend-step">
+                    <span class="step-number">02</span>
+                    <div>
+                        <h3>Discover something new</h3>
+                        <p>Find similar stories beyond your usual picks.</p>
+                    </div>
+                </div>
+
+                <div class="recommend-step">
+                    <span class="step-number">03</span>
+                    <div>
+                        <h3>Know what viewers think</h3>
+                        <p>Explore review sentiment and themes viewers discuss.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+        <div class="movie-modal" id="movie-modal" hidden aria-hidden="true">
+            <div class="movie-modal-backdrop" data-close-modal></div>
+            <section class="movie-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+                <button class="modal-close" type="button" aria-label="Close movie details" data-close-modal>×</button>
+                <div class="modal-loading" id="modal-loading">Loading movie details…</div>
+                <div class="modal-content" id="modal-content" hidden>
+                    <div class="modal-hero">
+                        <img id="modal-poster" class="modal-poster" alt="">
+                        <div class="modal-intro">
+                            <p class="section-kicker" id="modal-type">MOVIE DETAILS</p>
+                            <h2 id="modal-title"></h2>
+                            <p class="modal-meta" id="modal-meta"></p>
+                            <p class="modal-rating" id="modal-rating"></p>
+                            <p class="modal-overview" id="modal-overview"></p>
+                            <p class="modal-facts" id="modal-facts"></p>
+                            <a class="modal-trailer" id="modal-trailer" href="#" target="_blank" rel="noopener noreferrer" hidden>Watch trailer ↗</a>
+                        </div>
+                    </div>
+                    <div class="modal-cast-wrap">
+                        <h3>Cast</h3>
+                        <p id="modal-cast" class="modal-muted"></p>
+                    </div>
+                    <div class="modal-reviews">
+                        <div class="reviews-heading">
+                            <div>
+                                <p class="section-kicker">VIEWER VOICES</p>
+                                <h3>Reviews & sentiment</h3>
+                            </div>
+                            <div class="review-filters" id="review-filters" role="group" aria-label="Filter reviews">
+                                <button type="button" class="review-filter selected" data-sentiment="all">All</button>
+                                <button type="button" class="review-filter" data-sentiment="positive">Positive</button>
+                                <button type="button" class="review-filter" data-sentiment="negative">Negative</button>
+                            </div>
+                        </div>
+                        <div class="sentiment-summary" id="sentiment-summary"></div>
+                        <div class="review-list" id="review-list"></div>
+                    </div>
+                    <div class="modal-similar">
+                        <h3>You might also like</h3>
+                        <div class="modal-similar-grid" id="modal-similar-grid"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    <footer class="footer">
+        <a href="#home" class="footer-brand">cinemoto<span>.</span></a>
+        <p>For the stories that stay with you.</p>
+        <a href="#home" class="back-top">Back to top ↑</a>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
